@@ -10,11 +10,11 @@ namespace get_api.Controllers
         [HttpGet(Name = "")]
         public string Get(string x, string y)
         {           
-            if(!BigInteger.TryParse(x, out BigInteger xn)||!BigInteger.TryParse(y, out BigInteger yn)||yn*xn==0)
+            if(!BigInteger.TryParse(x, out BigInteger xn)||!BigInteger.TryParse(y, out BigInteger yn)||yn*xn<1||xn<0)
             {
                 return "NaN";
             }
-            Console.WriteLine(xn%yn);
+
             return Calculator.NOK(xn,yn).ToString();
         }
     }
