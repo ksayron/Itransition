@@ -8,7 +8,7 @@ namespace get_api.Controllers
     public class CalculatorContorller : ControllerBase
     {
         [HttpGet(Name = "")]
-        public string Get(string x, string y)
+        public string Get(string? x, string? y)
         {           
             if(!BigInteger.TryParse(x, out BigInteger xn)||!BigInteger.TryParse(y, out BigInteger yn)||yn*xn<1||xn<0)
             {
