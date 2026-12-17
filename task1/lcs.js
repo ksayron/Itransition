@@ -1,0 +1,1 @@
+a=process.argv.slice(2);f=a[0]||'';for(j=f.length;~j;j--)for(i=0;i+j<=f.length;i++)if(e=f.substr(i,j),a.every(s=>s.includes(e)))return console.log(e)
