@@ -1,0 +1,83 @@
+﻿@model List<Move>
+@{
+    ViewData["Title"] = "Game";
+    string? result = ViewBag.Result;
+}
+
+<div class="text-center">
+    <h1>RPS GAME</h1>
+    @if (ViewBag.Hmac != null)
+    {
+        <p>Comupter move in HMAC<br />@ViewBag.Hmac</p>
+    }
+    @if (Model != null && result == null)
+    {
+        <form asp-action="Choose" method="post">
+            <input type="hidden" name="hmac" value="@ViewBag.Hmac" />
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                <button class="btn btn-primary" name="move" value="@i">@Model[i].Name</button>
+            }
+        </form>
+        <script>
+            <!-- скриптик для понимания кто кого бьет-->
+            const buttons = document.querySelectorAll('button[name="move"]');
+            const total = buttons.length;
+            const n = (total - 1) / 2;
+
+            function highlight(index) {
+                buttons.forEach((button, i) => {
+                    const distance = (i - index + total) % total;
+                    if (index === -1 || distance === 0)
+                        button.className = "btn btn-primary";
+                    else
+                        button.className = distance <= n ? "btn btn-danger" : "btn btn-success";
+                });
+            }
+
+            buttons.forEach((button, i) => {
+                button.onmouseenter = button.onfocus = () => highlight(i);
+                button.onmouseleave = button.onblur = () => highlight(-1);
+            });
+        </script>
+    }
+    else
+    {
+        @if (result != null)
+        {
+            <p style="white-space: pre-line;">@result</p>
+            <p>HMAC key:@ViewBag.Key</p>
+        }
+        <form asp-action="Play" method="post">
+            <button class="btn btn-primary">@(result == null ? "Play" : "Play again")</button>
+        </form>
+        @if (Model != null && result != null)
+        {
+            <form asp-action="Check" method="post" class="col-md-6 mx-auto mt-4 text-start">
+                <h2 class="h5">Check HMAC</h2>
+                <input type="hidden" name="hmac" value="@ViewBag.Hmac" />
+
+                <label class="form-label" for="key">Key</label>
+                <input class="form-control font-monospace mb-2" id="key" name="key" value="@ViewBag.InputKey" required />
+
+                <label class="form-label" for="option">Move</label>
+                <select class="form-select mb-3" id="option" name="move">
+                    @for (int i = 0; i < Model.Count; i++)
+                    {
+                        <option value="@i" selected="@(i == ViewBag.SelectedMove)">@Model[i].Name</option>
+                    }
+                </select>
+
+                <button class="btn btn-outline-primary">Check</button>
+                @if (ViewBag.Error != null)
+                {
+                    <p class="text-danger">@ViewBag.Error</p>
+                }
+                else if (ViewBag.Computed != null)
+                {
+                    @ViewBag.Computed
+                }
+            </form>
+        }
+    }
+</div>

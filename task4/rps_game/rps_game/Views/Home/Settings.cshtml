@@ -1,0 +1,69 @@
+@model string[]
+@{
+    ViewData["Title"] = "Settings";
+}
+
+<form asp-action="Settings" method="post" class="col-md-6 mx-auto">
+    <div id="moves"></div>
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <p id="error" class="text-danger" aria-live="polite"></p>
+    <button type="button" id="add" class="btn btn-outline-primary">Add</button>
+    <button type="submit" id="save" class="btn btn-primary">Save</button>
+</form>
+
+<template id="move-row">
+    <div class="input-group mb-2">
+        <span class="input-group-text handle">=</span>
+        <input class="form-control" name="names" required />
+        <button type="button" class="btn btn-outline-danger">Remove</button>
+    </div>
+</template>
+
+@section Scripts {
+    <!-- библиотека для drag and drop -->
+    <script src="~/lib/sortablejs/Sortable.min.js"></script>
+    <script>
+        const pool = ["Spook", "Fire", "Gun", "Water", "Sword", "Shield", "Dragon", "Tree", "Hammer", "Ice", "Wolf", "Snake", "Cloud", "Sun", "Moon", "Star", "Arrow", "Axe", "Bomb", "Robot",       "Laser", "Magnet", "Crown", "Key", "Mirror", "Wall", "Lizard", "Sponge", "Book", "Bottle"];
+        const moves = document.getElementById("moves");
+        const add = document.getElementById("add");
+        const save = document.getElementById("save");
+        const error = document.getElementById("error");
+        let available;
+
+        new Sortable(moves, { handle: ".handle" });
+
+        function addMove(name) {
+            const row = document.getElementById("move-row").content.firstElementChild.cloneNode(true);
+            row.querySelector("input").value = name;
+            row.querySelector("button").onclick = () => {
+                row.remove();
+                validate();
+            };
+            moves.append(row);
+        }
+
+        function validate() {
+            const names = Array.from(moves.querySelectorAll("input"), input => input.value.trim().toLowerCase());
+            const used = new Set(names);
+            available = pool.filter(name => !used.has(name.toLowerCase()));
+            add.disabled = available.length === 0;
+
+            const validCount = names.length >= 3 && names.length % 2 === 1;;
+            if (!validCount)
+                error.textContent = "Use >=3 & odd number of moves";
+            else if (used.has("") || used.size !== names.length)
+                error.textContent = "Names need to be unique and not empty";
+            else
+                error.textContent = "";
+            save.disabled = error.textContent !== "";
+        }
+
+        add.onclick = () => {
+            addMove(available[Math.floor(Math.random() * available.length)]);
+            validate();
+        };
+        moves.oninput = validate;
+        for (const name of @Json.Serialize(Model)) addMove(name);
+        validate();
+    </script>
+}
