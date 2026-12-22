@@ -68,3 +68,4 @@ hive.key
 
 /task2/task2
 /task2/test
+!/task4/rps_game/rps_game/wwwroot/lib/**/dist/
