@@ -6,6 +6,18 @@ const answer = document.getElementById("answer");
 
 ask.onsubmit = async event => {
     event.preventDefault();
-    const response = await fetch(ask.action, { method: "POST", body: new FormData(ask) });
-    answer.textContent = response.ok ? await response.text() : "Please try again.";
+    const button = ask.querySelector("button");
+    button.disabled = true;
+    answer.textContent = "Thinking…";
+    try {
+        const response = await fetch(ask.action, { method: "POST", body: new FormData(ask) });
+        if (response.status === 429)
+            answer.textContent = "Rate limit. Try again in a minute.";
+        else
+            answer.textContent = response.ok ? await response.text() : "Please try again.";
+    } catch {
+        answer.textContent = "Please try again.";
+    } finally {
+        button.disabled = false;
+    }
 };

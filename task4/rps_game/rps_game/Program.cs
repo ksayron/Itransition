@@ -1,8 +1,21 @@
+using Microsoft.AspNetCore.RateLimiting;
+using rps_game.Models;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession();
+builder.Services.AddHttpClient<CloudflareBot>(client => client.Timeout = TimeSpan.FromSeconds(10));
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddFixedWindowLimiter("helper", limiter =>
+    {
+        limiter.PermitLimit = 15;
+        limiter.Window = TimeSpan.FromMinutes(1);
+    });
+});
 builder.Services.AddControllersWithViews().AddSessionStateTempDataProvider();
 
 var app = builder.Build();
@@ -17,6 +30,7 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
+app.UseRateLimiter();
 app.UseSession();
 
 app.UseAuthorization();

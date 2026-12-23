@@ -93,9 +93,16 @@ namespace rps_game.Controllers
         }
 
         [HttpPost]
-        public IActionResult Ask(string? question)
+        [ValidateAntiForgeryToken]
+        [Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("helper")]
+        public async Task<IActionResult> Ask(string? question, [FromServices] CloudflareBot bot, CancellationToken cancellationToken)
         {
-            return Content(HelperBot.Answer(question ?? "", currentGame));
+            if (string.IsNullOrWhiteSpace(question) || question.Length > 500)
+                return BadRequest("500 chars limit");
+
+            var game = currentGame;
+            var answer = await bot.AskAsync(question, game, cancellationToken);
+            return Content(answer ?? HelperBot.Answer(question, game), "text/plain");
         }
 
         public IActionResult Settings()

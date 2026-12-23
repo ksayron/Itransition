@@ -42,7 +42,7 @@
             <form asp-controller="Home" asp-action="Ask" method="post" id="ask">
                 <label for="question" class="form-label">Ask about a move, a matchup or strategy.</label>
                 <div class="input-group">
-                    <input id="question" name="question" class="form-control" placeholder="Can Rock beat Scissors?" required />
+                    <input id="question" name="question" class="form-control" placeholder="Can Rock beat Scissors?" maxlength="500" required />
                     <button class="btn btn-primary">Ask</button>
                 </div>
             </form>
