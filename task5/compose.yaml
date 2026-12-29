@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: task5
+      POSTGRES_DB: task5
+      POSTGRES_PASSWORD: local-task5
+    ports:
+      - "127.0.0.1:55435:5432"
+    volumes:
+      - directory-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U task5"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+volumes:
+  directory-data: {}

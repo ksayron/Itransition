@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/api/">
+    <Project Path="api/Task5.Api.csproj" />
+  </Folder>
+</Solution>
