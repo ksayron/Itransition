@@ -1,0 +1,15 @@
+**
+!api/*.csproj
+!api/**/*.cs
+!api/appsettings.json
+api/bin/
+api/obj/
+!client/package.json
+!client/package-lock.json
+!client/index.html
+!client/tsconfig.json
+!client/vite.config.ts
+!client/src/
+!client/public/
+**/.env*
+**/*.eml

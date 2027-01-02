@@ -1,0 +1,42 @@
+{
+  "defaultLocale": "en-US",
+  "defaultSeed": "42",
+  "defaultLikes": 3.7,
+  "defaultReviews": 2,
+  "firstYear": 1970,
+  "lastYear": 2026,
+  "locales": [
+    {
+      "locale": "en-US",
+      "label": "English (US)",
+      "faker": "en_US",
+      "genres": {
+        "romance": "Romance",
+        "adventure": "Adventure",
+        "mystery": "Mystery",
+        "science-fiction": "Science fiction",
+        "action": "Action",
+        "horror": "Horror",
+        "drama": "Drama",
+        "thriller": "Thriller",
+        "crime": "Crime"
+      }
+    },
+    {
+      "locale": "ru-RU",
+      "label": "Русский (Россия)",
+      "faker": "ru",
+      "genres": {
+        "romance": "Мелодрама",
+        "adventure": "Приключения",
+        "mystery": "Детектив",
+        "science-fiction": "Научная фантастика",
+        "action": "Боевик",
+        "horror": "Ужасы",
+        "drama": "Драма",
+        "thriller": "Триллер",
+        "crime": "Криминал"
+      }
+    }
+  ]
+}

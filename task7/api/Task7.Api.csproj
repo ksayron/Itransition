@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+    <PackageReference Include="YDotNet.Server.WebSockets" Version="0.7.0" />
+    <PackageReference Include="YDotNet.Server.EntityFramework" Version="0.7.0" />
+    <PackageReference Include="YDotNet.Native.Win32" Version="0.7.0" Condition="$([MSBuild]::IsOSPlatform('Windows'))" />
+    <PackageReference Include="YDotNet.Native.Linux" Version="0.7.0" Condition="$([MSBuild]::IsOSPlatform('Linux'))" />
+  </ItemGroup>
+</Project>

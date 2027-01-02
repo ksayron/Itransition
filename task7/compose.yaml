@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: task7
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-task7-local}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      retries: 20
+  app:
+    build: .
+    ports: ["127.0.0.1:5077:10000"]
+    environment:
+      ConnectionStrings__Boards: Host=db;Database=task7;Username=postgres;Password=${POSTGRES_PASSWORD:-task7-local}
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  pgdata:
